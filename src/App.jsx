@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
+import Socios from './components/Socios';
 import Servicos from './components/Servicos';
 import ComoFunciona from './components/ComoFunciona';
 import Portfolio from './components/Portfolio';
@@ -50,6 +51,7 @@ export default function App() {
 
                 <main className="relative">
                     <Hero />
+                    <Socios />
                     <Servicos />
                     <ComoFunciona />
                     <Portfolio onSelectProject={openProject} />

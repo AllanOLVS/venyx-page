@@ -12,13 +12,24 @@ const links = [
 
 export default function Navbar() {
     const [isScrolled, setIsScrolled] = useState(false);
+    const [isHidden, setIsHidden] = useState(false);
     const [isMenuOpen, setIsMenuOpen] = useState(false);
     const [activeId, setActiveId] = useState('');
     const navRef = useRef(null);
     const menuButtonRef = useRef(null);
 
     useEffect(() => {
-        const handleScroll = () => setIsScrolled(window.scrollY > 50);
+        let lastY = window.scrollY;
+        // Durante o hero, o menu sai ao descer (para não passar sobre a cena) e volta ao subir.
+        const handleScroll = () => {
+            const y = window.scrollY;
+            const hero = document.getElementById('inicio');
+            const insideHero = hero && y < hero.offsetHeight - window.innerHeight;
+            setIsScrolled(y > 50);
+            if (y < 40 || !insideHero) setIsHidden(false);
+            else if (Math.abs(y - lastY) > 4) setIsHidden(y > lastY);
+            lastY = y;
+        };
         handleScroll();
         window.addEventListener('scroll', handleScroll, { passive: true });
         return () => window.removeEventListener('scroll', handleScroll);
@@ -66,7 +77,10 @@ export default function Navbar() {
         <nav
             ref={navRef}
             aria-label="Principal"
-            className={`fixed z-50 w-full transition-[background-color,padding,border-color] duration-500 ${
+            onFocus={() => setIsHidden(false)}
+            className={`fixed z-50 w-full transition-[background-color,padding,border-color,translate,opacity] duration-500 ${
+                isHidden && !isMenuOpen ? 'pointer-events-none opacity-0 [translate:0_-100%]' : ''
+            } ${
                 isScrolled || isMenuOpen
                     ? 'border-b border-white/5 bg-[#030712]/85 py-3 backdrop-blur-lg'
                     : 'border-b border-transparent bg-transparent py-5'

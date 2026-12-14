@@ -46,7 +46,7 @@ The site has to show range (from a simple site to a complex system) without read
 
 - Single-page landing site: React 19 + Vite + Tailwind CSS 3, icons from lucide-react, form email via `@emailjs/browser`.
 - Site copy is in Brazilian Portuguese (pt-BR).
-- Sections today: Navbar, Hero, Serviços, Portfólio, Time ("Os Especialistas"), Contato, Footer.
+- Sections today: Navbar, Hero, Sócios, Serviços, Como funciona, Portfólio, Time ("Os Especialistas"), Contato, Footer.
 - Service lines as currently stated: Web & Landing Pages; Aplicativos Mobile; Sistemas & Arquitetura.
 
 ## Brand Commitments

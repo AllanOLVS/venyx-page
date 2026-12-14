@@ -196,7 +196,7 @@ The look must never read as a generic agency template or as a playful, childish 
 - Blue glow is reserved for primary actions and the WhatsApp button.
 - Headings carry one key word or phrase in solid `signal-blue`; no gradient text.
 - Archivo in two registers: wide and heavy for headings, normal width for reading; no monospace costume.
-- One authored motion moment (the founders' portraits revealing in the hero); everything else is feedback.
+- One authored motion moment (the rocket launch driven by scroll in the hero); everything outside the hero is feedback.
 
 ## Colors
 
@@ -235,7 +235,8 @@ A near-monochrome night palette with a single electric blue doing all the signal
 **Character:** One family in two registers. Headings use Archivo widened to 112% and set heavy (800) with tight tracking: industrial and confident, the engineering room's signage. Reading text uses Archivo at normal width, 400, with +0.005em tracking to compensate for light text on dark. Labels are widened (110%), uppercase, and spaced at 0.1em. No monospace.
 
 ### Hierarchy
-- **Display** (`.type-display`; 800, width 112%, `clamp(2.5rem, 1.25rem + 3.9vw, 4.75rem)`, line-height 0.98, tracking -0.035em): the hero headline only. Two phrases on their own lines: white "Você conversa com quem", then solid `signal-blue` "escreve o código.", each balanced.
+- **Hero Name** (`.hero-name`; 680, width 108%, `min(17.6vw, 31svh)`, 27.5vw on mobile, tracking -0.055em): the giant "Venyx" in the hero, used once. It stands in for the headline and takes no highlight; a small orbiting planet follows it.
+- **Display** (`.type-display`; 800, width 112%, `clamp(2.5rem, 1.25rem + 3.9vw, 4.75rem)`, line-height 0.98, tracking -0.035em): the founders headline only, right after the hero. Two phrases on their own lines: white "Você conversa com quem", then solid `signal-blue` "escreve o código.", each balanced.
 - **Numeral** (`.type-numeral`; 800, width 115%, 4.5rem mobile / 5rem from 768px, tabular): the process step numbers ("01"–"04") and portrait initials.
 - **Headline** (`.type-headline`; 800, width 112%, `clamp(2rem, 1.35rem + 2.5vw, 3.5rem)`, line-height 1.02, tracking -0.03em, balanced): section titles, with one key word in `signal-blue`. The modal title uses the same role at 1.75rem / 2.125rem.
 - **Title** (`.type-title`; 650, line-height 1.25, tracking -0.012em): service rows at 1.5rem / 1.75rem; steps at 1.25rem / 1.5rem; cards, team names, and the stack panel at 1.25rem (team names drop to 1rem on mobile).
@@ -257,8 +258,9 @@ A near-monochrome night palette with a single electric blue doing all the signal
 - **Container:** 1280px max (`max-w-7xl`), centered, with 24px side gutters on mobile and 48px from 768px up.
 - **Section rhythm:** 96px top and bottom on mobile, 128px from 768px. Section content starts 64px below the header (80px from 768px).
 - **Section header:** from 1024px a 12-column split, with the headline across 7 columns and the intro across 5, aligned to the headline's baseline. Stacked below 1024px. The contact header is always stacked.
-- **Order:** Hero → O que construímos → Como funciona → Projetos em Destaque → Os Especialistas → Contato → Footer.
-- **Hero:** full viewport height. On mobile the copy comes first, with full-width stacked buttons, and the four portraits follow in one row of four. From 1024px it splits into two columns (copy 1.15fr, a 2×2 portrait mosaic 0.85fr). A full-width fact strip closes the hero under a hairline: three confirmed facts in label type, each with a 6px blue dot, separated by vertical hairlines from 768px.
+- **Order:** Hero → Sócios → O que construímos → Como funciona → Projetos em Destaque → Os Especialistas → Contato → Footer.
+- **Hero:** a 100svh stage pinned for another 122svh of scroll (112svh on mobile). Giant name bottom left, three-line pitch and primary button bottom right; on mobile they stack on the left, under the scene.
+- **Sócios:** rises over the end of the hero through a gradient. On mobile the copy comes first, with full-width stacked buttons, and the four portraits follow in one row of four. From 1024px it splits into two columns (copy 1.15fr, a 2×2 portrait mosaic 0.85fr). A full-width fact strip closes the block under a hairline: three confirmed facts in label type, each with a 6px blue dot, separated by vertical hairlines from 768px.
 - **Services:** a ruled list instead of cards. Each row is a 12-column grid from 768px: icon and title (4), plain-language description (5), and example chips under a small "Exemplos" label (3).
 - **Como funciona (peak):** a `panel` band with hairlines top and bottom. Four steps (1 column on mobile, 2 at 768px, 4 at 1024px), each led by a large blue numeral ("01"–"04") and a 10px blue node. From 1024px one continuous hairline runs through all four nodes, like a process diagram. A closing row under a hairline pairs "Começa por uma conversa." with a pill CTA.
 - **Portfolio:** a static 3-column grid from 768px. Below that, a horizontal snap-scrolling row with cards at 82% width (58% from 640px), so the next card peeks in.
@@ -328,8 +330,16 @@ Precise and confident: thin borders, soft corners, a clear response on hover and
 - **Scroll state:** transparent with 20px vertical padding at the top. After 50px it gains `night` at 85%, a backdrop blur, a faint bottom hairline, and tightens to 12px padding (500ms).
 - **Mobile:** a 44px menu button with a name and `aria-expanded` toggles an opaque full-width `night` panel with 18px links. It closes on link tap, Esc, or a tap outside.
 
-### Hero Founders Mosaic (signature)
-The four founders' portraits, in real photos (initials on `#0f172a` while a photo is missing), with each name on a dark bottom gradient. It is a 2×2 grid of 4:5 tiles with 16px radius on desktop, and one row of four 3:4 tiles with first names on mobile. A caption underneath links to the team section. This replaces any decorative hero art: the people are the proof.
+### Hero Launch Scene (signature)
+A night scene in cut-out layers that move at different depths: sky with stars and rare meteors, a small solar system on thin orbits, clouds, a moon, the rocket, more clouds. An astronaut operates three floating screens (a site, an app, a system dashboard) and light traces carry that work to the rocket: software is what takes a business up a level. Scrolling launches the rocket, and the clouds close over the screen and end in `night`.
+- **Light:** one cool key light from the top right, blue rim from the left. Every color stays in the blue family.
+- **Edges:** no layer may end in a straight line on screen; every edge is a gradient or stays outside the view.
+- **Register:** realistic and serious, like a studio miniature. Never a cartoon.
+- **Assets:** rendered images in `public/hero/`. The rocket is its own image, aligned to the moon's frame. Numbers and rules live in `docs/prompt-hero-venyx.md`.
+- **Navigation:** inside the hero, the nav hides on the way down and returns on the way up or on focus.
+
+### Founders Mosaic (signature)
+The four founders' portraits, in real photos (initials on `#0f172a` while a photo is missing), with each name on a dark bottom gradient. It is a 2×2 grid of 4:5 tiles with 16px radius on desktop, and one row of four 3:4 tiles with first names on mobile. A caption underneath links to the team section. It is the first thing after the hero: the people are the proof.
 
 ### Project Modal (signature)
 A 1152px-max dialog (`role="dialog"`, `aria-modal`) over an `abyss` 80% scrim with a light blur; the page behind becomes `inert`. The image carousel takes the left 60% (stacked on top on mobile, where the whole dialog scrolls), with details on the right 40% under the gradient accent bar.
@@ -339,10 +349,11 @@ A 1152px-max dialog (`role="dialog"`, `aria-modal`) over an `abyss` 80% scrim wi
 - **Carousel dots:** 8px circles inside 24px hit areas; the active one stretches to a 32px blue pill.
 
 ### Motion
-- **Focal moment:** on load, the hero copy rises 16px and fades in over 800ms. The portraits then reveal one after another: a clip from the bottom, an 8px blur clearing, and a 16px rise over 1000ms, staggered by 90ms, all with `cubic-bezier(0.16, 1, 0.3, 1)`.
+- **Focal moment:** the hero. A layered entrance of about 4s (sky, clouds, moon rising, name letter by letter, pitch line by line), then the launch tied to scroll.
+- **Founders:** the portraits reveal one after another when they reach the screen: a clip from the bottom, an 8px blur clearing, and a 16px rise over 1000ms, staggered by 90ms, with `cubic-bezier(0.16, 1, 0.3, 1)`.
 - **Feedback:** 300ms for hover color, border, and shadow; 200ms fade for menus, status messages, and image swaps; the modal enters over 320ms with an 8px rise and a scale from 98%.
-- **No ambient loops:** no marquees, spinning decorations, or scroll-triggered reveals on every section.
-- **Reduced motion:** with `prefers-reduced-motion: reduce`, the hero and modal use a 250ms fade only. Hover transforms are motion-safe only, and smooth anchor scrolling is off.
+- **Ambient loops only in the hero:** cloud drift, the floating moon, twinkling stars, meteors. They pause when the hero leaves the screen. Nowhere else: no marquees, spinning decorations, or scroll-triggered reveals on every section.
+- **Reduced motion:** with `prefers-reduced-motion: reduce`, the hero is a still, unpinned scene, and the portraits and modal use a 250ms fade only. Hover transforms are motion-safe only, and smooth anchor scrolling is off.
 
 ## Do's and Don'ts
 
@@ -357,9 +368,9 @@ A 1152px-max dialog (`role="dialog"`, `aria-modal`) over an `abyss` 80% scrim wi
 
 ### Don't:
 - **Don't** make it look like a generic agency template: no interchangeable stock-photo heroes, no grid of same-size icon-plus-heading cards, no buzzword sections without specifics.
-- **Don't** drift toward a childish startup look: no pastel palettes, cute mascots or illustrations, rocket icons, bouncing animations, or playful bubbly shapes.
+- **Don't** drift toward a childish startup look: no pastel palettes, cute mascots or illustrations, cartoon rockets or rocket icons (the hero's rendered scene is the one exception to the space theme), bouncing animations, or playful bubbly shapes.
 - **Don't** introduce a second accent hue. Indigo appears only as the end of a blue gradient; green only for WhatsApp and success.
-- **Don't** add glows, blurred color blobs, or textures to static content or the page background.
+- **Don't** add glows, blurred color blobs, or textures to static content or the page background. The hero scene is the only place with light effects and grain.
 - **Don't** use gradient text, eyebrow labels above headings, or fake code as decoration.
-- **Don't** add auto-scrolling marquees or looping ambient animation.
+- **Don't** add auto-scrolling marquees or looping ambient animation outside the hero.
 - **Don't** use shadows for depth on cards at rest; depth comes from tonal layers and hairlines.

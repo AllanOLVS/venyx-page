@@ -1,0 +1,403 @@
+/* Hero: a lua, o foguete e o mar de nuvens.
+   Regra de ouro: nenhuma camada termina em linha reta dentro da tela. */
+
+.hero {
+  --night: #030712;
+  --side: clamp(24px, 3.3vw, 48px);
+  position: relative;
+  height: 222svh;
+}
+
+.hero-stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+  background: var(--night);
+}
+
+.hero-layer {
+  position: absolute;
+  inset: 0;
+}
+
+[data-stage] { will-change: transform, opacity; }
+[data-stage='altitude'] { will-change: auto; }
+.hero-stage > .hero-layer { pointer-events: none; }
+
+/* Céu */
+.hero-sky {
+  inset: -4% -4% -30%;
+  background:
+    radial-gradient(70% 34% at 50% 55%, rgba(95, 151, 245, 0.5), transparent 70%),
+    linear-gradient(180deg, #030712 0%, #050d22 18%, #0a1c47 34%, #1a44a8 48%, #4f86e8 58%, #1a44a8 72%, #0a1c47 100%);
+}
+
+.hero-twinkle {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 8px 1px rgba(147, 197, 253, 0.8);
+  animation: hero-twinkle 6s ease-in-out infinite;
+}
+
+.hero-meteor {
+  position: absolute;
+  left: var(--left);
+  top: var(--top);
+  width: clamp(90px, 11vw, 170px);
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #fff, rgba(147, 197, 253, 0.65) 18%, transparent);
+  opacity: 0;
+  rotate: -28deg;
+  animation: hero-meteor var(--wait) linear var(--delay) infinite;
+}
+
+.hero-system {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.hero-system-mobile { display: none; }
+
+/* Nuvens */
+.hero-cloud {
+  position: absolute;
+  left: 0;
+  max-width: none;
+  animation: hero-drift linear infinite;
+  will-change: transform;
+}
+
+.hero-haze {
+  position: absolute;
+  left: -10%;
+  right: -10%;
+}
+
+.hero-haze-horizon {
+  top: 60%;
+  bottom: -200%;
+  background: linear-gradient(180deg, transparent, rgba(18, 48, 120, 0.85) 8%, rgba(8, 20, 54, 0.98) 18%, #050d22 30%);
+}
+
+.hero-haze-front {
+  top: 78%;
+  bottom: -300%;
+  background: linear-gradient(180deg, transparent, rgba(5, 13, 34, 0.9) 7%, #040a1a 14%);
+}
+
+.hero-haze-wall {
+  top: 70%;
+  bottom: -200%;
+  background: linear-gradient(180deg, transparent, var(--night) 14%);
+}
+
+/* Lua e foguete */
+.hero-moon-layer { transform-origin: 51.5% 40%; }
+.hero-front-layer { transform-origin: 50% 85%; }
+
+.hero-moon {
+  position: absolute;
+  left: 51.5%;
+  top: -0.5svh;
+  width: min(66vw, 118svh);
+  aspect-ratio: 2000 / 1760;
+  margin-left: calc(min(66vw, 118svh) / -2);
+  animation: hero-float 7.5s ease-in-out infinite alternate;
+}
+
+.hero-moon img { max-width: none; }
+
+.hero-moon > img,
+.hero-rocket,
+.hero-rocket > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.hero-flame {
+  position: absolute;
+  left: 61.5%;
+  top: 51.4%;
+  width: 14.8%;
+  height: 34%;
+  opacity: 0;
+  transform-origin: 50% 0;
+}
+
+.hero-flame span {
+  position: absolute;
+  top: 0;
+  width: 34%;
+  height: 78%;
+  border-radius: 50% 50% 50% 50% / 8% 8% 92% 92%;
+  background: linear-gradient(180deg, #fff 0%, #d6e8ff 16%, #60a5fa 42%, rgba(37, 99, 235, 0.55) 66%, transparent 96%);
+  filter: blur(5px);
+  transform-origin: 50% 0;
+  animation: hero-flicker 90ms ease-in-out infinite alternate;
+}
+
+.hero-flame span:nth-child(1) { left: 0; }
+.hero-flame span:nth-child(2) { left: 29%; width: 42%; height: 100%; animation-delay: -40ms; }
+.hero-flame span:nth-child(3) { left: 66%; animation-delay: -65ms; }
+
+.hero-smoke {
+  position: absolute;
+  inset: 0;
+}
+
+.hero-smoke img {
+  position: absolute;
+  left: 55%;
+  top: 46%;
+  width: 28%;
+  opacity: 0;
+}
+
+/* Sombra fixa para a leitura do texto */
+.hero-shade {
+  background:
+    radial-gradient(32% 38% at 87% 88%, rgba(4, 13, 42, 0.85), rgba(4, 13, 42, 0.6) 55%, transparent 100%),
+    linear-gradient(180deg, transparent 62%, rgba(4, 11, 34, 0.6) 100%);
+}
+
+/* Interface */
+.hero-hud {
+  position: absolute;
+  top: 100px;
+  left: var(--side);
+  right: var(--side);
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.55;
+  color: #cbd5e1;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 1px 10px rgba(3, 7, 18, 0.8);
+}
+
+.hero-copy-grid {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  align-content: end;
+  gap: 32px;
+  padding: 0 var(--side) 7.4svh;
+  pointer-events: none;
+}
+
+.hero-copy-grid a { pointer-events: auto; }
+
+.hero-name {
+  display: flex;
+  align-items: flex-start;
+  font-size: min(17.6vw, 31svh);
+  font-weight: 680;
+  font-stretch: 108%;
+  line-height: 1;
+  letter-spacing: -0.055em;
+  white-space: nowrap;
+  color: #fff;
+}
+
+/* A folga embaixo guarda a perna do "y", que a máscara cortaria. */
+.hero-name-line {
+  display: block;
+  flex: none;
+  overflow: hidden;
+  padding: 0.02em 0.06em 0.2em 0;
+  margin: 0 0 -0.2em -0.03em;
+}
+
+.hero-orbit {
+  flex: none;
+  width: 0.25em;
+  height: 0.25em;
+  margin-top: 0.1em;
+  overflow: visible;
+}
+
+.hero-orbit-spin {
+  transform-origin: 50px 50px;
+  animation: hero-spin 24s linear infinite;
+}
+
+.hero-pitch {
+  padding-bottom: 0.4rem;
+  font-size: clamp(1rem, 1.38vw, 1.4rem);
+  font-weight: 460;
+  line-height: 1.3;
+  color: #f1f5f9;
+  text-shadow: 0 1px 2px rgba(3, 7, 18, 0.5), 0 2px 18px rgba(3, 7, 18, 0.7);
+}
+
+.hero-pitch p { text-wrap: nowrap; }
+.hero-pitch a { font-size: 1rem; line-height: 1.5; text-shadow: none; }
+
+.hero-hint {
+  position: absolute;
+  inset: auto 0 2.2svh;
+  text-align: center;
+  font-size: 0.8125rem;
+  color: #cbd5e1;
+  pointer-events: none;
+}
+
+/* Saída */
+.hero-wall { transform: translateY(120%); }
+
+.hero-veil {
+  background: var(--night);
+  opacity: 0;
+}
+
+.hero-grain {
+  position: absolute;
+  inset: -180px;
+  background-size: 180px;
+  mix-blend-mode: soft-light;
+  opacity: 0.14;
+  pointer-events: none;
+  animation: hero-grain 0.8s steps(1) infinite;
+}
+
+/* O bloco dos sócios sobe por cima do fim do hero, saindo de dentro da fumaça.
+   Altura do hero - margem - degradê precisa passar de 100svh: abaixo disso o degradê
+   escurece o botão antes de a pessoa rolar. */
+.after-hero {
+  position: relative;
+  z-index: 1;
+  margin-top: -76svh;
+  background: #030712;
+}
+
+.after-hero::before {
+  content: '';
+  position: absolute;
+  inset: auto 0 100%;
+  height: 45svh;
+  background: linear-gradient(180deg, transparent, #030712);
+  pointer-events: none;
+}
+
+.hero.is-paused *,
+.hero.is-paused *::before {
+  animation-play-state: paused !important;
+}
+
+@keyframes hero-drift {
+  from { transform: translate3d(var(--from), 0, 0) scaleX(var(--flip)); }
+  to { transform: translate3d(var(--to), 0, 0) scaleX(var(--flip)); }
+}
+
+@keyframes hero-float {
+  from { transform: translate3d(0, -0.8%, 0) rotate(-0.3deg); }
+  to { transform: translate3d(0, 0.8%, 0) rotate(0.3deg); }
+}
+
+@keyframes hero-flicker {
+  from { transform: scale3d(0.94, 0.93, 1); }
+  to { transform: scale3d(1.05, 1.04, 1); }
+}
+
+@keyframes hero-spin { to { transform: rotate(360deg); } }
+
+@keyframes hero-twinkle {
+  0%, 100% { opacity: 0.15; }
+  50% { opacity: 0.95; }
+}
+
+@keyframes hero-meteor {
+  0% { opacity: 0; transform: translate3d(0, 0, 0) scaleX(0.3); }
+  1.2% { opacity: 1; }
+  6% { opacity: 0; transform: translate3d(-38vw, 0, 0) scaleX(1); }
+  100% { opacity: 0; transform: translate3d(-38vw, 0, 0); }
+}
+
+@keyframes hero-grain {
+  0% { transform: translate(0, 0); }
+  12.5% { transform: translate(-60px, 40px); }
+  25% { transform: translate(50px, -70px); }
+  37.5% { transform: translate(-30px, -50px); }
+  50% { transform: translate(70px, 60px); }
+  62.5% { transform: translate(-80px, 10px); }
+  75% { transform: translate(20px, 80px); }
+  87.5% { transform: translate(60px, -20px); }
+}
+
+/* Celular e telas em pé */
+@media (max-width: 760px), (max-aspect-ratio: 1/1) {
+  .hero { height: 212svh; }
+  .after-hero { margin-top: -66svh; }
+
+  .hero-system-desktop { display: none; }
+  .hero-system-mobile { display: block; }
+
+  .hero-moon {
+    left: 50%;
+    top: 10svh;
+    width: 122vw;
+    margin-left: -61vw;
+  }
+
+  .hero-haze-horizon { top: 54%; }
+  .hero-haze-front { top: 66%; }
+
+  .hero-shade { background: linear-gradient(180deg, transparent 46%, rgba(3, 7, 18, 0.72) 82%); }
+
+  .hero-hud { top: 84px; font-size: 0.75rem; }
+
+  .hero-copy-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+    padding-bottom: 24px;
+  }
+
+  .hero-name { font-size: 27.5vw; }
+  .hero-hint { display: none; }
+}
+
+/* Celular deitado: o texto abre espaço para o botão do WhatsApp */
+@media (max-height: 480px) and (min-aspect-ratio: 1/1) {
+  .hero-copy-grid { padding-right: 96px; }
+  .hero-hud { top: 72px; }
+  .hero-hint { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero { height: 100svh; }
+  .hero-stage { position: relative; }
+
+  .hero *,
+  .hero *::before { animation: none !important; }
+
+  .hero-cloud { transform: translate3d(var(--x), 0, 0) scaleX(var(--flip)); }
+  .hero-wall,
+  .hero-meteor,
+  .hero-hint { display: none; }
+
+  .hero-stage::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 0;
+    height: 14svh;
+    background: linear-gradient(180deg, transparent, #030712);
+    pointer-events: none;
+  }
+
+  .hero-copy-grid { z-index: 1; }
+  .after-hero { margin-top: 0; }
+  .after-hero::before { display: none; }
+}

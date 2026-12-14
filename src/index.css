@@ -103,17 +103,13 @@
 }
 
 /* Movimento
-   Momento principal: os retratos dos sócios se revelam no topo, um após o outro.
-   O resto do movimento é só resposta a ações (hover, abrir janela, enviar). */
+   Momento principal: o lançamento do foguete no hero (components/hero/hero.css).
+   Os retratos dos sócios se revelam logo depois, um após o outro.
+   O resto é só resposta a ações (hover, abrir janela, enviar). */
 
 @keyframes fade-in {
   from { opacity: 0; }
   to { opacity: 1; }
-}
-
-@keyframes rise-in {
-  from { opacity: 0; transform: translateY(16px); }
-  to { opacity: 1; transform: none; }
 }
 
 @keyframes portrait-reveal {
@@ -124,10 +120,6 @@
 @keyframes modal-in {
   from { opacity: 0; transform: translateY(8px) scale(0.98); }
   to { opacity: 1; transform: none; }
-}
-
-.hero-copy {
-  animation: rise-in 800ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .hero-portrait {
@@ -144,7 +136,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero-copy,
   .hero-portrait,
   .animate-modal-in {
     animation: fade-in 250ms ease-out both;
